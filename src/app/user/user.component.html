@@ -1,0 +1,16 @@
+<form #userForm = "ngForm" (ngSubmit) = "addUser(userForm.value)">
+    <input tyoe="text" placeholder="Enter your name" name="id" [ngModel] = "selectedUser?.id">
+    <br/> <br/>
+    <input tyoe="text" placeholder="Enter your name" name="title" [ngModel] = "selectedUser?.title">
+     <br/> <br/>
+    <button>UserData</button>
+</form>
+
+
+@for(user of userData; track user.id){
+    <ul>
+        <li>{{user.title}}</li>
+        <li><button (click) = "deleteUser(user.id)">Delete User</button></li>
+        <li><button (click) = "updateUser(user.id)">Update User</button></li>
+    </ul>
+} 
